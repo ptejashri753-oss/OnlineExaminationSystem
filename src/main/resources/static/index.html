@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Examination System</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="brand">Exam<span>Portal</span></div><div id="userBar" class="hidden"><span id="welcome"></span><button class="outline" onclick="logout()">Logout</button></div></header>
+<main>
+<section id="loginView" class="panel login">
+  <div class="eyebrow">LEARN · ATTEMPT · ACHIEVE</div><h1>Online Examination System</h1>
+  <p class="muted">Sign in to take exams and track your performance.</p>
+  <label for="username">Username</label><input id="username" value="student" autocomplete="username">
+  <label for="password">Password</label><input id="password" type="password" value="student123" autocomplete="current-password">
+  <button class="primary full" onclick="login()">Sign in</button><p id="loginMessage" class="message"></p>
+  <div class="demo"><b>Demo accounts</b><br>Student: student / student123<br>Admin: admin / admin123</div>
+</section>
+
+<section id="dashboard" class="hidden">
+  <div class="welcome"><div><div class="eyebrow">YOUR LEARNING SPACE</div><h1>Dashboard</h1><p class="muted">Choose a subject and start your examination.</p></div><div class="stat"><strong id="attemptCount">0</strong><span>Exams attempted</span></div></div>
+  <div id="studentPanel">
+    <div class="section-title"><h2>Available examinations</h2><span class="muted">15 minutes</span></div>
+    <div class="exam-grid">
+      <article class="exam-card"><div class="subject-icon">☕</div><h3>Java</h3><p>Core Java fundamentals</p><button class="primary" onclick="startExam('Java')">Start exam</button></article>
+      <article class="exam-card"><div class="subject-icon">▤</div><h3>Database</h3><p>SQL and database concepts</p><button class="primary" onclick="startExam('Database')">Start exam</button></article>
+      <article class="exam-card"><div class="subject-icon">⌘</div><h3>Web Development</h3><p>HTML, CSS and JavaScript</p><button class="primary" onclick="startExam('Web Development')">Start exam</button></article>
+      <article class="exam-card"><div class="subject-icon">✦</div><h3>All subjects</h3><p>Mixed practice examination</p><button class="primary" onclick="startExam('All')">Start exam</button></article>
+    </div>
+  </div>
+  <div id="adminPanel" class="hidden">
+    <div class="section-title"><h2>Admin dashboard</h2><span class="muted">Manage questions and review results</span></div>
+    <div class="panel">
+      <h3>Add a question</h3><label for="qText">Question</label><input id="qText" placeholder="Enter question">
+      <div class="form-grid"><div><label for="optA">Option A</label><input id="optA"></div><div><label for="optB">Option B</label><input id="optB"></div><div><label for="optC">Option C</label><input id="optC"></div><div><label for="optD">Option D</label><input id="optD"></div></div>
+      <div class="form-grid"><div><label for="correct">Correct option</label><select id="correct"><option>A</option><option>B</option><option>C</option><option>D</option></select></div><div><label for="subject">Subject</label><select id="subject"><option>Java</option><option>Database</option><option>Web Development</option></select></div></div>
+      <button class="primary" onclick="addQuestion()">Add question</button><p id="adminMessage" class="message"></p>
+    </div>
+    <div class="panel"><h3>Question bank</h3><div id="questionBank"></div></div>
+    <div class="panel"><h3>Student results</h3><div id="allResults"></div></div>
+  </div>
+  <div id="historyPanel" class="panel"><div class="section-title"><h2>My exam history</h2><button class="outline" onclick="loadHistory()">Refresh</button></div><div id="history"></div></div>
+</section>
+
+<section id="examView" class="hidden">
+  <div class="exam-top"><div><div class="eyebrow" id="examSubject"></div><h1>Examination</h1><span class="muted">Select one answer for each question.</span></div><div class="timer" id="timer">15:00</div></div>
+  <div class="exam-layout"><aside class="panel question-nav"><b>Questions</b><div id="questionNumbers"></div><div class="legend">● Answered · ○ Unanswered</div></aside><article class="panel question-panel"><div class="question-count" id="questionCount"></div><h2 id="questionText"></h2><div id="options"></div><div class="question-actions"><button class="outline" onclick="previousQuestion()">Previous</button><button class="primary" onclick="nextQuestion()">Next</button></div></article></div>
+  <div class="submit-row"><span class="muted" id="answeredCount">0 answered</span><button class="danger" onclick="submitExam(false)">Submit examination</button></div>
+</section>
+
+<section id="resultView" class="panel result-view hidden"><div class="result-icon">✓</div><div class="eyebrow">EXAMINATION COMPLETED</div><h1>Your result</h1><div class="score" id="score"></div><p id="resultText" class="muted"></p><button class="primary" onclick="backDashboard()">Back to dashboard</button></section>
+</main>
+<footer>Online Examination System · Practice with confidence</footer>
+</body></html>
